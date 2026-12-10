@@ -1,1 +1,105 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #030712;
+  color: #e4f4ff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px 16px;
+}
+h1 {
+  color: #38aaff;
+  letter-spacing: 7px;
+  margin-top: 35px;
+}
+.sub { color: #668baa; letter-spacing: 4px; font-size: 11px; }
+.orb {
+  width: 165px;
+  height: 165px;
+  margin: 55px auto 25px;
+  border-radius: 50%;
+  border: 2px solid #168fff;
+  box-shadow: 0 0 25px #087bff, inset 0 0 25px #087bff;
+  display: grid;
+  place-items: center;
+  color: #48baff;
+  font-size: 65px;
+  animation: pulse 2s infinite alternate;
+}
+@keyframes pulse {
+  from { box-shadow: 0 0 15px #087bff; }
+  to { box-shadow: 0 0 45px #087bff; }
+}
+.status { color: #36aaff; letter-spacing: 3px; }
+#chat {
+  background: #091729;
+  border: 1px solid #16436b;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: left;
+  min-height: 170px;
+  max-height: 280px;
+  overflow-y: auto;
+  margin-top: 30px;
+}
+input {
+  width: 72%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #10233a;
+  border: 1px solid #168fff;
+  border-radius: 10px;
+  color: white;
+}
+button {
+  padding: 14px;
+  background: #087bff;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  margin: 5px;
+}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S</h1>
+<div class="sub">PERSONAL AI SYSTEM</div>
+<div class="orb">◉</div>
+<div class="status">● SYSTEM ONLINE</div>
+<div id="chat">
+<p><b>JARVIS:</b> Good evening. Systems are ready.</p>
+</div>
+<input id="message" placeholder="Talk to JARVIS...">
+<button onclick="send()">SEND</button>
+<button onclick="speak()">VOICE</button>
+
+<script>
+function send() {
+ const input = document.getElementById("message");
+ const text = input.value.trim();
+ if (!text) return;
+ const chat = document.getElementById("chat");
+ chat.innerHTML += "<p><b>YOU:</b> " +
+ text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;") +
+ "</p>";
+ input.value = "";
+ chat.scrollTop = chat.scrollHeight;
+}
+function speak() {
+ const speech = new SpeechSynthesisUtterance(
+ "Good evening. I am Jarvis. How may I assist you?"
+ );
+ speech.rate = 0.95;
+ speech.pitch = 0.85;
+ speechSynthesis.speak(speech);
+}
+</script>
+</body>
+</html>
